@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <title>ระบบหลังบ้าน (สตาฟ) • ตลาดนัดมหาลัย</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+  <!-- Staff Login Screen -->
+  <div id="admin-login-screen" class="login-wrap">
+    <div class="login-card">
+      <div class="login-badge">🛡️ ระบบหลังบ้านสตาฟ</div>
+      <h1>จัดการตลาดนัดมหาลัย</h1>
+      <p>สำหรับเปิด-ปิดรอบจอง ตรวจรูปเตา และอนุมัติร้านค้า</p>
+      <form id="admin-login-form" class="login-form">
+        <label>
+          <span>รหัสผ่านสตาฟ (รหัสทดลอง: <strong>9999</strong>)</span>
+          <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="กรอกรหัส 4 หลัก" value="9999" required />
+        </label>
+        <button class="btn-primary-lg" type="submit">เข้าสู่ระบบหลังบ้าน</button>
+      </form>
+      <a href="/" class="back-link">← กลับไปหน้าแอปแม่ค้า</a>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div id="admin-dashboard" class="admin-shell hidden">
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div>
+          <span class="header-tag">ADMIN / STAFF BACKEND</span>
+          <h1>ระบบหลังบ้าน • จัดการล็อคตลาด</h1>
+        </div>
+        <div class="header-actions">
+          <a href="/" target="_blank" rel="noopener" class="btn-ghost">เปิดหน้าแม่ค้า ↗</a>
+          <button id="btn-admin-logout" class="btn-ghost" type="button">ออกจากระบบ</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <!-- 1. Open / Close Booking System Control -->
+      <section class="card control-card">
+        <div class="control-top">
+          <div>
+            <div class="control-label">สถานะระบบการจองล็อค</div>
+            <div id="system-status-text" class="system-status-text">กำลังโหลด...</div>
+          </div>
+          <button id="btn-toggle-booking" class="btn-toggle-system" type="button">สลับสถานะ</button>
+        </div>
+
+        <form id="round-settings-form" class="round-form">
+          <label>
+            <span>ชื่อรอบตลาด</span>
+            <input id="round-title-input" type="text" required />
+          </label>
+          <label>
+            <span>วันที่จัดตลาด</span>
+            <input id="round-date-input" type="date" required />
+          </label>
+          <button class="btn-save" type="submit">บันทึกข้อมูลรอบ</button>
+        </form>
+      </section>
+
+      <!-- 2. Zone Summary Stats -->
+      <section id="admin-zone-stats" class="zone-stats-grid"></section>
+
+      <!-- 3. Vendor Management & Approval -->
+      <section class="card">
+        <div class="section-head">
+          <div>
+            <h2>🏪 รายชื่อร้านค้า & การอนุมัติ</h2>
+            <p class="sub">กดดูรายละเอียด รูปหลักฐานเตา (โซนแดง) และอนุมัติแต่ละร้านได้ที่นี่</p>
+          </div>
+          <input id="vendor-search" class="search-input" type="search" placeholder="🔍 ค้นหาชื่อร้าน / เบอร์โทร..." />
+        </div>
+
+        <div id="vendor-filter-tabs" class="filter-tabs"></div>
+        <div id="admin-vendor-list" class="vendor-grid"></div>
+      </section>
+
+      <!-- 4. Staff Assisted Booking & Check-in -->
+      <div class="two-col">
+        <section class="card">
+          <h2>👵 จองแทนแม่ค้า (ช่วยผู้สูงอายุ)</h2>
+          <p class="sub">เลือกร้านที่อนุมัติแล้วและเลือกล็อคที่ว่าง</p>
+          <form id="assist-form" class="stack-form">
+            <select id="assist-vendor-select" required></select>
+            <select id="assist-stall-select" required></select>
+            <button class="btn-primary-md" type="submit">ยืนยันจองแทนร้านนี้</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>🧪 เครื่องมือจำลองทดสอบระบบ</h2>
+          <p class="sub">ใช้ทดสอบกรณีกติกาโซนเต็มหรือรีเซ็ตข้อมูลเริ่มต้น</p>
+          <div class="demo-btn-grid">
+            <button id="btn-fill-pink" class="btn-soft" type="button">จำลองชมพูเต็ม (10/10)</button>
+            <button id="btn-fill-orange" class="btn-soft" type="button">จำลองส้มอ่อนเต็ม (12/12)</button>
+            <button id="btn-reset-all" class="btn-danger-soft" type="button">รีเซ็ตข้อมูลเริ่มต้นทั้งหมด</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- 5. Bookings & Check-in Table -->
+      <section class="card">
+        <h2>📋 รายการจองล็อคทั้งหมด & เช็กอินวันงาน</h2>
+        <div id="admin-booking-list" class="booking-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Vendor Detail / Photo Zoom Modal -->
+  <div id="admin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="admin-modal-title">รายละเอียด</h3>
+        <button id="admin-modal-close" class="modal-close" type="button">✕</button>
+      </div>
+      <div id="admin-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="admin-toast" class="toast hidden"></div>
+
+  <script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <rect x="64" y="96" width="384" height="96" rx="24" fill="#ef4444"/>
+  <rect x="64" y="216" width="180" height="84" rx="20" fill="#f7d6ee"/>
+  <rect x="268" y="216" width="180" height="84" rx="20" fill="#dceaf7"/>
+  <rect x="64" y="324" width="384" height="92" rx="24" fill="#f6c7a8"/>
+  <text x="256" y="160" font-family="sans-serif" font-size="48" font-weight="bold" text-anchor="middle" fill="#ffffff">ตลาดนัด</text>
+  <text x="256" y="384" font-family="sans-serif" font-size="42" font-weight="bold" text-anchor="middle" fill="#6d2f09">จองล็อค</text>
+</svg>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="จองล็อคตลาด" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <title>จองล็อคตลาดมหาลัย</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Clean Top Header -->
+    <header class="top-header">
+      <div class="header-main">
+        <div>
+          <span class="badge-round" id="round-status-badge">เปิดจอง</span>
+          <h1 id="round-title">ตลาดนัดมหาลัย</h1>
+        </div>
+        <button id="btn-switch-user" class="btn-outline-sm" type="button">เปลี่ยนร้าน</button>
+      </div>
+    </header>
+
+    <!-- Collapsible Prototype Switcher (Clean by default) -->
+    <section class="demo-bar">
+      <div class="demo-row">
+        <label for="quick-account-select" class="demo-label">🧪 ทดลองสลับร้าน:</label>
+        <select id="quick-account-select" class="demo-select"></select>
+        <button id="btn-go-register-quick" class="btn-demo-new" type="button">+ สมัครใหม่</button>
+        <a href="/admin" class="btn-demo-admin" target="_blank" rel="noopener">🛡️ เปิดระบบหลังบ้าน</a>
+      </div>
+    </section>
+
+    <main class="main-content">
+      <!-- Auth View -->
+      <section id="view-auth" class="card view-section hidden">
+        <div class="auth-tabs">
+          <button id="tab-login" class="auth-tab active" type="button">เข้าสู่ระบบ</button>
+          <button id="tab-register" class="auth-tab" type="button">สมัครร้านใหม่</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="form-login" class="form-stack">
+          <label class="field">
+            <span>เบอร์โทรศัพท์ที่สมัครไว้</span>
+            <input id="login-phone" type="tel" inputmode="numeric" placeholder="เช่น 0811111111" required />
+          </label>
+          <label class="field">
+            <span>รหัส OTP (ทดลองใช้ 1234)</span>
+            <input id="login-otp" type="text" inputmode="numeric" value="1234" required />
+          </label>
+          <button class="btn-primary-lg" type="submit">เข้าสู่ระบบ</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="form-register" class="form-stack hidden">
+          <div class="alert-warn">
+            <strong>หมายเหตุ:</strong> เลือกโซนแล้ว <strong>เปลี่ยนเองไม่ได้</strong> (ต้องให้สตาฟแก้ให้)
+          </div>
+          <label class="field">
+            <span>1. เบอร์โทรศัพท์</span>
+            <input id="reg-phone" type="tel" inputmode="numeric" placeholder="เช่น 0899999999" required />
+          </label>
+          <label class="field">
+            <span>2. ชื่อร้าน</span>
+            <input id="reg-shop" type="text" placeholder="เช่น ไก่ทอดป้าแดง" required />
+          </label>
+          <label class="field">
+            <span>3. ชื่อผู้ขาย</span>
+            <input id="reg-owner" type="text" placeholder="เช่น ป้าแดง" required />
+          </label>
+          <label class="field">
+            <span>4. ขายอะไร</span>
+            <input id="reg-detail" type="text" placeholder="เช่น ไก่ทอดกระทะใหญ่" required />
+          </label>
+          <div class="field">
+            <span>5. เลือกประเภทเตา / สินค้า</span>
+            <div id="reg-category-list" class="category-radio-list"></div>
+          </div>
+
+          <!-- Stove Photo Upload (Required for Red Zone) -->
+          <div id="stove-upload-box" class="stove-upload-box hidden">
+            <div class="stove-upload-title">📷 แนบรูปเตา / กระทะใหญ่ (สำหรับโซนสีแดง)</div>
+            <p class="stove-upload-hint">ส่งรูปให้สตาฟตรวจว่าใช้กระทะใหญ่จริงก่อนอนุมัติ</p>
+            <input id="reg-stove-file" type="file" accept="image/*" capture="environment" class="hidden" />
+            <div class="stove-btn-row">
+              <button id="btn-pick-stove" class="btn-camera-lg" type="button">📸 ถ่ายรูป / เลือกรูปเตา</button>
+              <button id="btn-sample-stove" class="btn-sample-sm" type="button">ใช้รูปตัวอย่าง</button>
+            </div>
+            <div id="stove-preview-wrap" class="stove-preview-wrap hidden">
+              <img id="stove-preview-img" alt="ตัวอย่างรูปเตาที่แนบ" />
+            </div>
+          </div>
+
+          <label id="reg-auto-wrap" class="checkbox-inline">
+            <input id="reg-auto-approve" type="checkbox" />
+            <span>[ทดลอง] อนุมัติทันที (เฉพาะโซนชมพู/ฟ้า/ส้ม)</span>
+          </label>
+          <div id="reg-red-notice" class="alert-warn hidden">
+            🔒 โซนสีแดงต้องรอสตาฟตรวจรูปเตาและกดอนุมัติก่อนจองล็อคครับ
+          </div>
+
+          <button class="btn-primary-lg" type="submit">ส่งข้อมูลสมัครร้าน</button>
+        </form>
+      </section>
+
+      <!-- Map View (Simplified for Elderly Users) -->
+      <section id="view-map" class="view-section hidden">
+        <!-- Clear Single Status Box -->
+        <div id="vendor-status-card" class="card status-card"></div>
+
+        <!-- Quick Easy Buttons for Available Stalls (Great for Elderly) -->
+        <div id="quick-pick-card" class="card quick-pick-card hidden"></div>
+
+        <!-- Interactive 43-Stall Map -->
+        <div class="card map-card">
+          <div class="map-header">
+            <h2>ผังตลาด (43 ล็อค)</h2>
+            <div class="map-legend">
+              <span class="legend-item"><i class="dot dot-avail"></i> ว่าง (กดจองได้)</span>
+              <span class="legend-item"><i class="dot dot-mine"></i> ล็อคของฉัน</span>
+              <span class="legend-item"><i class="dot dot-taken"></i> เต็มแล้ว</span>
+            </div>
+          </div>
+
+          <div class="map-scroll-wrap">
+            <div id="market-map-board" class="market-board"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- My Pass View -->
+      <section id="view-pass" class="view-section hidden">
+        <div id="my-pass-container"></div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation (2 Big Clean Tabs for Vendors) -->
+    <nav class="bottom-nav bottom-nav-2" aria-label="เมนูหลัก">
+      <button id="nav-map" class="nav-btn active" type="button">
+        <span class="nav-icon">🗺️</span>
+        <span>จองล็อค</span>
+      </button>
+      <button id="nav-pass" class="nav-btn" type="button">
+        <span class="nav-icon">🎫</span>
+        <span>บัตรของฉัน</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Stall / Image Modal -->
+  <div id="stall-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div id="modal-stall-badge" class="modal-stall-badge"></div>
+        <button id="modal-close" class="modal-close" type="button" aria-label="ปิด">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

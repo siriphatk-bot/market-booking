@@ -1,0 +1,19 @@
+{
+  "name": "จองล็อคตลาดมหาลัย",
+  "short_name": "จองล็อคตลาด",
+  "description": "ระบบจองล็อคตลาดนัดมหาลัย แบ่งโซนตามประเภทสินค้า",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5f8",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
